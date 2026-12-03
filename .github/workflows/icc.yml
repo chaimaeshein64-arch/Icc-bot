@@ -30,3 +30,7 @@ jobs:
           git config user.email "icc-bot@users.noreply.github.com"
           git add paper_state.json || true
           git diff --cached --quiet || (git commit -m "paper state" && git push)
+
+      - name: Show backtest trades
+        if: ${{ github.event.inputs.mode == 'backtest' }}
+        run: cat backtest_trades.csv
